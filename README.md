@@ -48,3 +48,4 @@ sudo apt install gcc
 - [ ] Short explanation of the race rules and scheduling
 - [ ] Test results and screenshots
 - [ ] Team member names and IDs
+- [ ] Documentation for each file and function
