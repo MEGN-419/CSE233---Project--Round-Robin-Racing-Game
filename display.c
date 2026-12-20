@@ -1,0 +1,8 @@
+#include "display.h"
+#include "race.h"
+#include <stdio.h>
+static void bar(int p,int f){int i,n=p*24/f;if(n>24)n=24;putchar('[');for(i=0;i<24;i++)putchar(i<n?'#':'-');putchar(']');}
+void display_config(void){int i;printf("\n=== ROUND-ROBIN RACING GAME ===\nCars: %d | Finish: %d | Quantum: %d ms\nBonus: obstacles, temporary boosts, breakdowns, dynamic weather\n",race_count(),race_get_finish_line(),race_get_quantum());for(i=0;i<race_count();i++)printf("%s | speed %d | start 0\n",race_get_name(i),race_get_speed(i));}
+void display_track(void){int i,e,w=race_get_weather();const char *wn[]={"CLEAR","RAIN","FOG"};printf("\nCycle %d | simulated time %d ms | weather %s\n",race_get_cycle(),race_get_sim_time(),wn[w]);for(i=0;i<race_count();i++){printf("%-7s ",race_get_name(i));bar(race_get_position(i),race_get_finish_line());printf(" %d/%d %s",race_get_position(i),race_get_finish_line(),race_get_state(i)==ST_FINISHED?"FINISHED":"READY");e=race_get_last_event(i);if(e==1)printf("  [OBSTACLE: turn lost]");if(e==2)printf("  [BOOST]");if(e==3)printf("  [BREAKDOWN: turn lost]");putchar('\n');}}
+void display_winner(void){int id=race_get_finish_order(0);if(id>=0)printf("\nWINNER: %s | finish time: %d ms\n",race_get_name(id),race_get_finish_time(id));}
+void display_results(void){int i,id,total=0;printf("\n=== FINAL RESULTS ===\n");for(i=0;i<race_get_finished_count();i++){id=race_get_finish_order(i);printf("%d. %s | position %d | time %d ms | turns %d\n",i+1,race_get_name(id),race_get_position(id),race_get_finish_time(id),race_get_turns(id));}for(i=0;i<race_count();i++){total+=race_get_waiting_time(i);printf("%s waiting time: %d ms\n",race_get_name(i),race_get_waiting_time(i));}printf("Average waiting time: %.2f ms\n",(double)total/race_count());}
