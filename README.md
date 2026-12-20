@@ -3,9 +3,6 @@
 
 A C program for **CSE233 (Operating Systems)** that simulates a car race using threads (`pthread`) and Round-Robin scheduling.
 
-- **University:** Alamein International University
-- **Due Date:** 21/12/2026
-
 ## Files
 
 ```text
