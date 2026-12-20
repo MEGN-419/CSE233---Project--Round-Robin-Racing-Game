@@ -1,0 +1,126 @@
+Number of cars (3-8): Time quantum in milliseconds (e.g. 300): Finish-line distance (e.g. 100): 
+========== ROUND-ROBIN RACING GAME ==========
+Number of cars: 3
+Finish line:    8 units
+Time quantum:   20 ms
+Bonus features: obstacles, boosts, breakdowns and weather
+
+Car A   | Base speed: 6 | Starting position: 0
+Car B   | Base speed: 8 | Starting position: 0
+Car C   | Base speed: 5 | Starting position: 0
+=============================================
+
+Cycle 1 | Turn 1 | Simulated time: 20 ms | Weather: CLEAR
+Car A   [###---------------------]   1/8   READY
+Car B   [------------------------]   0/8   READY
+Car C   [------------------------]   0/8   READY
+
+Cycle 1 | Turn 2 | Simulated time: 40 ms | Weather: CLEAR
+Car A   [###---------------------]   1/8   READY
+Car B   [###---------------------]   1/8   READY
+Car C   [------------------------]   0/8   READY
+
+Cycle 1 | Turn 3 | Simulated time: 60 ms | Weather: CLEAR
+Car A   [###---------------------]   1/8   READY
+Car B   [###---------------------]   1/8   READY
+Car C   [###---------------------]   1/8   READY
+
+Cycle 2 | Turn 4 | Simulated time: 80 ms | Weather: CLEAR
+Car A   [#########---------------]   3/8   READY [BOOST]
+Car B   [###---------------------]   1/8   READY
+Car C   [###---------------------]   1/8   READY
+
+Cycle 2 | Turn 5 | Simulated time: 100 ms | Weather: CLEAR
+Car A   [#########---------------]   3/8   READY [BOOST]
+Car B   [######------------------]   2/8   READY
+Car C   [###---------------------]   1/8   READY
+
+Cycle 2 | Turn 6 | Simulated time: 120 ms | Weather: CLEAR
+Car A   [#########---------------]   3/8   READY [BOOST]
+Car B   [######------------------]   2/8   READY
+Car C   [######------------------]   2/8   READY
+
+Cycle 3 | Turn 7 | Simulated time: 140 ms | Weather: CLEAR
+Car A   [###############---------]   5/8   READY
+Car B   [######------------------]   2/8   READY
+Car C   [######------------------]   2/8   READY
+
+Cycle 3 | Turn 8 | Simulated time: 160 ms | Weather: CLEAR
+Car A   [###############---------]   5/8   READY
+Car B   [#########---------------]   3/8   READY
+Car C   [######------------------]   2/8   READY
+
+Cycle 3 | Turn 9 | Simulated time: 180 ms | Weather: CLEAR
+Car A   [###############---------]   5/8   READY
+Car B   [#########---------------]   3/8   READY
+Car C   [############------------]   4/8   READY [BOOST]
+
+Cycle 4 | Turn 10 | Simulated time: 200 ms | Weather: CLEAR
+Car A   [#####################---]   7/8   READY
+Car B   [#########---------------]   3/8   READY
+Car C   [############------------]   4/8   READY [BOOST]
+
+Cycle 4 | Turn 11 | Simulated time: 220 ms | Weather: CLEAR
+Car A   [#####################---]   7/8   READY
+Car B   [############------------]   4/8   READY
+Car C   [############------------]   4/8   READY [BOOST]
+
+Cycle 4 | Turn 12 | Simulated time: 240 ms | Weather: CLEAR
+Car A   [#####################---]   7/8   READY
+Car B   [############------------]   4/8   READY
+Car C   [##################------]   6/8   READY [BOOST]
+
+Cycle 5 | Turn 13 | Simulated time: 260 ms | Weather: CLEAR
+Car A   [########################]   8/8   FINISHED
+Car B   [############------------]   4/8   READY
+Car C   [##################------]   6/8   READY [BOOST]
+
+Cycle 5 | Turn 14 | Simulated time: 280 ms | Weather: CLEAR
+Car A   [########################]   8/8   FINISHED
+Car B   [###############---------]   5/8   READY
+Car C   [##################------]   6/8   READY [BOOST]
+
+Cycle 5 | Turn 15 | Simulated time: 300 ms | Weather: CLEAR
+Car A   [########################]   8/8   FINISHED
+Car B   [###############---------]   5/8   READY
+Car C   [########################]   8/8   FINISHED [BOOST]
+
+Cycle 6 | Turn 16 | Simulated time: 320 ms | Weather: CLEAR
+Car A   [########################]   8/8   FINISHED
+Car B   [##################------]   6/8   READY
+Car C   [########################]   8/8   FINISHED [BOOST]
+
+Cycle 6 | Turn 17 | Simulated time: 340 ms | Weather: CLEAR
+Car A   [########################]   8/8   FINISHED
+Car B   [##################------]   6/8   BLOCKED - breakdown
+Car C   [########################]   8/8   FINISHED [BOOST]
+
+Cycle 6 | Turn 18 | Simulated time: 360 ms | Weather: CLEAR
+Car A   [########################]   8/8   FINISHED
+Car B   [##################------]   6/8   BLOCKED - obstacle
+Car C   [########################]   8/8   FINISHED [BOOST]
+
+Cycle 6 | Turn 19 | Simulated time: 380 ms | Weather: CLEAR
+Car A   [########################]   8/8   FINISHED
+Car B   [#####################---]   7/8   READY
+Car C   [########################]   8/8   FINISHED [BOOST]
+
+Cycle 6 | Turn 20 | Simulated time: 400 ms | Weather: CLEAR
+Car A   [########################]   8/8   FINISHED
+Car B   [########################]   8/8   FINISHED
+Car C   [########################]   8/8   FINISHED [BOOST]
+
+========== WINNER: Car A ==========
+Finished first in 260 ms.
+
+========== FINAL RESULTS ==========
+1. Car A   | Position: 8 | Finish time: 260 ms | Turns: 5
+2. Car C   | Position: 8 | Finish time: 300 ms | Turns: 5
+3. Car B   | Position: 8 | Finish time: 400 ms | Turns: 10
+
+Waiting-time information:
+Car A   | Waiting time: 160 ms | Blocked turns: 0
+Car B   | Waiting time: 200 ms | Blocked turns: 2
+Car C   | Waiting time: 200 ms | Blocked turns: 0
+Average waiting time: 186.67 ms
+===================================
