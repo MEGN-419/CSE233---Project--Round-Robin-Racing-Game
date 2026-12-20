@@ -1,20 +1,9 @@
-/*
- * CSE233 - Round-Robin Racing Game
- * display.c - all console output for the race.
- *
- * This module reads race information only through the public race_* getters.
- * It does not access the race's private structures or synchronization objects.
- */
 
 #include <stdio.h>
-#include <string.h>
-
 #include "display.h"
 #include "race.h"
 
 #define TRACK_WIDTH 30
-
-/* Print a progress bar. The displayed position is capped at the finish line. */
 static void print_progress_bar(int position, int finish_line)
 {
     int filled;
@@ -44,7 +33,6 @@ static void print_progress_bar(int position, int finish_line)
     putchar(']');
 }
 
-/* Return nonzero if this car has already appeared in the finishing order. */
 static int car_has_finished(int car_id)
 {
     int i;
@@ -58,7 +46,6 @@ static int car_has_finished(int car_id)
     return 0;
 }
 
-/* Print the initial configuration before the scheduler starts the race. */
 void display_config(void)
 {
     int i;
@@ -88,7 +75,6 @@ void display_config(void)
     printf("============================================================\n\n");
 }
 
-/* Print the current track, cycle, active turn, and each car's position. */
 void display_track(void)
 {
     int i;
@@ -118,7 +104,6 @@ void display_track(void)
     printf("--------------------------------------------------------------\n");
 }
 
-/* Announce the first car recorded in the finishing order. */
 void display_winner(void)
 {
     int winner_id;
@@ -145,9 +130,6 @@ void display_winner(void)
     printf("============================================================\n\n");
 }
 
-/* Print finishing order, final positions, a text Gantt chart, and waiting times.
- * Call this after all car threads have finished and have been joined.
- */
 void display_results(void)
 {
     int i;
@@ -229,7 +211,6 @@ void display_results(void)
         }
         printf("|\n");
 
-        /* Print the time boundaries beneath the Gantt entries. */
         printf("Start: 0 ms");
         for (i = 0; i < log_count; i++) {
             printf(" -> %d ms", race_log_end(i));
